@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نظام تحليل التداخل الموجي</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>نظام تحليل التداخل الموجي</h1>
+<span class="status" id="st">جاهز</span>
+</header>
+
+<section id="home" class="screen card center">
+<p>اختر دور هذا الجهاز:</p>
+<button class="big" id="btnSender">📱 وضع التصوير - iPhone</button>
+<button class="big alt" id="btnReceiver">📊 وضع التحليل - iPad</button>
+</section>
+
+<section id="sender" class="screen card center" hidden>
+<video id="preview" playsinline muted autoplay></video>
+<button class="big" id="startCam">تشغيل الكاميرا</button>
+<div id="codeBox" hidden>
+رمز الاتصال
+<div id="code">------</div>
+أدخل الرمز في الآيباد
+</div>
+<p class="hint">ثبت الهاتف فوق حوض الموجات</p>
+</section>
+
+<section id="join" class="screen card center" hidden>
+<p>أدخل رمز الاتصال</p>
+<input id="codeIn" inputmode="numeric" maxlength="6" placeholder="000000">
+<button class="big" id="btnJoin">اتصال</button>
+</section>
+
+<main id="receiver" class="screen" hidden>
+
+<div class="views">
+<figure>
+<figcaption>التصوير المباشر</figcaption>
+<video id="rv" playsinline muted autoplay></video>
+</figure>
+
+<figure>
+<figcaption>الخريطة الحرارية المباشرة</figcaption>
+<canvas id="heat"></canvas>
+</figure>
+</div>
+
+<div class="panel card">
+
+<label>الحساسية
+<b id="vGain"></b>
+<input type="range" id="gain" min="1" max="100" value="15">
+</label>
+
+<label>النافذة الزمنية
+<b id="vWin"></b>
+<input type="range" id="win" min="0.2" max="5" step="0.1" value="1.5">
+</label>
+
+<label>التنعيم
+<b id="vBlur"></b>
+<input type="range" id="blur" min="0" max="5" value="2">
+</label>
+
+<div class="btns">
+<button id="reset">إعادة المعايرة</button>
+<button id="roiClr">كامل الصورة</button>
+<button id="freeze">إيقاف مؤقت</button>
+<button id="save" class="alt">حفظ النتائج PNG</button>
+</div>
+
+</div>
+
+<div class="card">
+<div class="stats">
+<span>الحالي: <b id="sCur">0</b></span>
+<span>المتوسط: <b id="sAvg">0</b></span>
+<span>الأعلى: <b id="sMax">0</b></span>
+</div>
+
+<canvas id="chart" width="900" height="220"></canvas>
+
+<div class="legend">
+<i></i>
+<span>أزرق: تغير منخفض</span>
+<span>أحمر: تغير مرتفع</span>
+</div>
+
+<p class="hint">القياسات تمثل تغير شدة الإضاءة، وتحتاج إلى معايرة لقياس سعة الموجات الفعلية.</p>
+</div>
+
+</main>
+
+<script async src="https://docs.opencv.org/4.8.0/opencv.js" id="cvjs"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
